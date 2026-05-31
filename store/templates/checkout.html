@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="ftco-section">
+<div class="container">
+
+<div class="row justify-content-center mb-5 pb-3">
+<div class="col-md-7 heading-section text-center ftco-animate">
+<h2 class="mb-4">Checkout</h2>
+<p>Enter your shipping details to proceed with your order.</p>
+</div>
+</div>
+
+<div class="row">
+
+<!-- Shipping Form -->
+
+<div class="col-lg-7 ftco-animate">
+<div class="billing-form p-4 bg-light">
+
+<h3 class="mb-4">Shipping Details</h3>
+
+<form method="POST" action="{% url 'checkout' %}?product_id={{ request.GET.product_id }}">
+        {% csrf_token %}
+
+<div class="row">
+
+<div class="col-md-12">
+<div class="form-group">
+<label>Full Name</label>
+{{ form.full_name }}
+</div>
+</div>
+
+<div class="col-md-12">
+<div class="form-group">
+<label>Phone Number</label>
+{{ form.phone }}
+</div>
+</div>
+
+<div class="col-md-12">
+<div class="form-group">
+<label>Address Line 1</label>
+{{ form.address_line1 }}
+</div>
+</div>
+
+<div class="col-md-12">
+<div class="form-group">
+<label>Address Line 2</label>
+{{ form.address_line2 }}
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="form-group">
+<label>City</label>
+{{ form.city }}
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="form-group">
+<label>State</label>
+{{ form.state }}
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="form-group">
+<label>Pincode</label>
+{{ form.pincode }}
+</div>
+</div>
+
+</div>
+
+<div class="mt-4">
+<button type="submit" class="btn btn-primary py-3 px-5">
+Continue to Payment
+</button>
+</div>
+
+</form>
+
+</div>
+</div>
+
+<!-- Order Summary -->
+
+<div class="col-lg-5 ftco-animate">
+
+<div class="cart-detail cart-total p-4 bg-light">
+
+<h3 class="billing-heading mb-4">Order Summary</h3>
+
+{% for item in cart_items %}
+
+<div class="d-flex justify-content-between mb-2">
+<span>{{ item.product.name }} × {{ item.quantity }}</span>
+<span>${{ item.product.price }}</span>
+</div>
+
+{% endfor %}
+
+<hr>
+
+<div class="d-flex justify-content-between">
+<span>Subtotal</span>
+<span>${{ subtotal }}</span>
+</div>
+
+<div class="d-flex justify-content-between">
+<span>Delivery</span>
+<span>$0.00</span>
+</div>
+
+<div class="d-flex justify-content-between">
+<span>Discount</span>
+<span>$0.00</span>
+</div>
+
+<hr>
+
+<div class="d-flex justify-content-between total-price">
+<strong>Total</strong>
+<strong>${{ total }}</strong>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+{% endblock %}

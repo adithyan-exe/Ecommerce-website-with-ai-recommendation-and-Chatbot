@@ -1,0 +1,92 @@
+
+{% extends 'base-index.html' %} 
+{% load static %}
+{% block content %}
+    <section id="home-section" class="hero">
+		  <div class="home-slider owl-carousel">
+	      <div class="slider-item js-fullheight">
+	      	<div class="overlay"></div>
+	        <div class="container-fluid p-0">
+	          <div class="row d-md-flex no-gutters slider-text align-items-center justify-content-end" data-scrollax-parent="true">
+				<img class="one-third order-md-last hero-img" src="{% static 'images/main-bg1.png' %}">		          <div class="one-forth d-flex align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
+		          	<div class="text">
+		          		<span class="subheading">#New Arrival</span>
+		          		<div class="horizontal">
+				            <h1 class="mb-4 mt-3">Fresh Grocery Collection</h1>
+				            <p class="mb-4">Discover our wide range of fresh fruits, vegetables, and pantry essentials delivered fresh to your door.</p>
+				            
+				            <p><a href="{% url 'login' %}" class="btn-custom">Shop Now</a></p>
+				          </div>
+		            </div>
+		          </div>
+	        	</div>
+	        </div>
+	      </div>
+
+	      <div class="slider-item js-fullheight">
+	      	<div class="overlay"></div>
+	        <div class="container-fluid p-0">
+	          <div class="row d-flex no-gutters slider-text align-items-center justify-content-end" data-scrollax-parent="true">
+				<img class="one-third order-md-last hero-img" src="{% static 'images/main-bg2.png' %}">		          <div class="one-forth d-flex align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
+		          	<div class="text">
+		          		<span class="subheading">#New Arrival</span>
+		          		<div class="horizontal">
+				            <h1 class="mb-4 mt-3">Organic Produce Special</h1>
+				            <p class="mb-4">Enjoy farm-fresh organic groceries with unbeatable quality and taste, sourced directly from local farms.</p>
+				            
+				            <p><a href="{% url 'login' %}" class="btn-custom">Shop Now</a></p>
+				          </div>
+		            </div>
+		          </div>
+	        	</div>
+	        </div>
+	      </div>
+	    </div>
+    </section>
+
+    <section class="ftco-section ftco-no-pt ftco-no-pb">
+			<div class="container">
+				<div class="row no-gutters ftco-services">
+          <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
+            <div class="media block-6 services p-4 py-md-5">
+              <div class="icon d-flex justify-content-center align-items-center mb-4">
+            		<span class="flaticon-bag"></span>
+              </div>
+              <div class="media-body">
+                <h3 class="heading">Free Shipping</h3>
+                <p>Get free shipping on orders over $50. Fast and reliable delivery of your fresh groceries to your doorstep.</p>
+              </div>
+            </div>      
+          </div>
+          <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
+            <div class="media block-6 services p-4 py-md-5">
+              <div class="icon d-flex justify-content-center align-items-center mb-4">
+            		<span class="flaticon-customer-service"></span>
+              </div>
+              <div class="media-body">
+                <h3 class="heading">Support Customer</h3>
+                <p>Our friendly customer support team is here to help with any questions about your grocery orders and delivery.</p>
+              </div>
+            </div>    
+          </div>
+          <div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
+            <div class="media block-6 services p-4 py-md-5">
+              <div class="icon d-flex justify-content-center align-items-center mb-4">
+            		<span class="flaticon-payment-security"></span>
+              </div>
+              <div class="media-body">
+                <h3 class="heading">Secure Payments</h3>
+                <p>Shop with confidence using our secure payment options, including credit cards and digital wallets for safe transactions.</p>
+              </div>
+            </div>      
+          </div>
+        </div>
+			</div>
+		</section>
+
+    
+    
+
+    
+
+{% endblock %}  

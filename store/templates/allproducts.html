@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="ftco-section bg-light">
+<div class="container">
+<div class="row">
+
+<!-- PRODUCT SECTION -->
+
+<div class="col-md-8 col-lg-9 order-md-last">
+<div class="row">
+
+{% for i in products %}
+
+<div class="col-sm-12 col-md-6 col-lg-4 ftco-animate d-flex mb-4">
+
+<div class="product d-flex flex-column w-100">
+
+<a href="{% url 'product-single' i.id %}" class="img-prod">
+<img class="img-fluid product-img" src="{{ i.image.url }}">
+<div class="overlay"></div>
+</a>
+<div class="text py-3 pb-4 px-3 d-flex flex-column flex-grow-1">
+
+<div class="d-flex justify-content-between">
+<div class="cat">
+<span>{{ i.category }}</span>
+</div>
+</div>
+
+<h3 class="mt-2">{{ i.name }}</h3>
+
+<div class="pricing mb-2">
+<p class="price"><span>₹{{ i.price }}</span></p>
+</div>
+
+<p class="bottom-area d-flex mt-auto">
+
+<a href="#"
+class="add-to-cart text-center py-2 mr-1 addCartBtn flex-fill"
+data-product="{{ i.id }}">
+<span>Add to cart <i class="ion-ios-add ml-1"></i></span>
+</a>
+
+<a href="{% url 'checkout' %}?product_id={{ i.id }}"
+class="buy-now text-center py-2 flex-fill">
+<span><i class="ion-ios-cart ml-1"></i> Buy Now</span>
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+<!-- SIDEBAR -->
+<div class="col-md-4 col-lg-3">
+
+<div class="sidebar">
+
+<!-- SEARCH -->
+
+<div class="sidebar-box">
+
+<h3 class="heading">Search</h3>
+
+<form method="GET">
+
+<div class="form-group">
+<input type="text"
+name="search"
+value="{{ request.GET.search }}"
+class="form-control"
+placeholder="Search products">
+</div>
+
+<button class="btn btn-primary btn-sm w-100">
+Search
+</button>
+
+</form>
+
+</div>
+
+
+<!-- CATEGORIES -->
+
+<div class="sidebar-box">
+
+<h3 class="heading">Categories</h3>
+
+<ul class="categories">
+
+<li>
+<a href="{% url 'allproducts' %}">
+All Products
+</a>
+</li>
+
+{% for cat in categories %}
+
+<li>
+<a href="?category={{ cat.id }}">
+{{ cat.category_name }}
+</a>
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+
+<!-- PRICE FILTER -->
+
+<div class="sidebar-box">
+
+<h3 class="heading">Price Range</h3>
+
+<form method="GET">
+
+<div class="form-group">
+<label>From</label>
+<input type="number"
+name="price_from"
+value="{{ request.GET.price_from }}"
+class="form-control">
+</div>
+
+<div class="form-group">
+<label>To</label>
+<input type="number"
+name="price_to"
+value="{{ request.GET.price_to }}"
+class="form-control">
+</div>
+
+<button class="btn btn-primary btn-sm w-100">
+Apply Filter
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- ADD TO CART SCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+
+document.querySelectorAll('.addCartBtn').forEach(button => {
+
+button.addEventListener('click', function(e){
+
+e.preventDefault()
+
+let productId = this.dataset.product
+
+fetch(`/add-to-cart/${productId}/`)
+.then(response => response.json())
+.then(data => {
+
+if(data.status === "success"){
+
+Swal.fire({
+title: "Added to Cart!",
+text: "Product has been added successfully.",
+icon: "success",
+showCancelButton: true,
+confirmButtonText: "View Cart",
+cancelButtonText: "Continue Shopping"
+}).then((result) => {
+
+if(result.isConfirmed){
+window.location.href = "{% url 'cart' %}"
+}
+
+})
+
+}
+
+})
+
+})
+
+})
+
+</script>
+
+{% endblock %}

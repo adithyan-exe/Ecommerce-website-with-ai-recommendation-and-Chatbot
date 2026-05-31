@@ -1,0 +1,154 @@
+{% extends "base_admin.html" %}
+{% block title %}Manage Orders{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<h2 class="mb-4">Order Management</h2>
+
+<div class="card shadow-sm">
+
+<div class="card-header">
+<strong>All Orders</strong>
+</div>
+
+<div class="card-body">
+
+<table class="table table-hover align-middle">
+
+<thead class="table-light">
+
+<tr>
+<th>Order ID</th>
+<th>Customer</th>
+<th>Date</th>
+<th>Total</th>
+<th>Payment</th>
+<th>Status</th>
+<th class="text-center">Update</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for order in orders %}
+
+<tr>
+
+<td>
+<strong>{{ order.order_number }}</strong>
+</td>
+
+<td>
+{{ order.user.username }}
+</td>
+
+<td>
+{{ order.created_at|date:"d M Y" }}
+</td>
+
+<td>
+₹ {{ order.total_price }}
+</td>
+
+<td>
+
+{% if order.payment_id %}
+<span class="badge bg-success">
+Paid
+</span>
+{% else %}
+<span class="badge bg-warning text-dark">
+Pending
+</span>
+{% endif %}
+
+</td>
+
+<td>
+
+{% if order.status == "Pending" %}
+<span class="badge bg-secondary">Pending</span>
+
+{% elif order.status == "Processing" %}
+<span class="badge bg-primary">Processing</span>
+
+{% elif order.status == "Shipped" %}
+<span class="badge bg-info text-dark">Shipped</span>
+
+{% elif order.status == "Delivered" %}
+<span class="badge bg-success">Delivered</span>
+
+{% elif order.status == "Cancelled" %}
+<span class="badge bg-danger">Cancelled</span>
+
+{% endif %}
+
+</td>
+
+<td class="text-center">
+
+<form method="POST" action="{% url 'update_order_status' order.id %}">
+{% csrf_token %}
+
+<div class="d-flex justify-content-center">
+
+<select name="status" class="form-select form-select-sm me-2" style="width:140px">
+
+<option value="Pending" {% if order.status == "Pending" %}selected{% endif %}>
+Pending
+</option>
+
+<option value="Processing" {% if order.status == "Processing" %}selected{% endif %}>
+Processing
+</option>
+
+<option value="Shipped" {% if order.status == "Shipped" %}selected{% endif %}>
+Shipped
+</option>
+
+<option value="Delivered" {% if order.status == "Delivered" %}selected{% endif %}>
+Delivered
+</option>
+
+<option value="Cancelled" {% if order.status == "Cancelled" %}selected{% endif %}>
+Cancelled
+</option>
+
+</select>
+
+<button class="btn btn-sm btn-dark">
+Update
+</button>
+
+</div>
+
+</form>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="7" class="text-center text-muted">
+No orders found
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

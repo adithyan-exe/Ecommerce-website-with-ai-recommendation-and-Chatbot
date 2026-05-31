@@ -1,0 +1,72 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Products</h3>
+            {%if product_count == 0 %}
+                <p>No products available.</p>
+            {% else %}
+        <p>{{ product_count }}</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>Categories</h3>
+        {%if category_count == 0 %}
+            <p>No categories available.</p>
+        {% else %}
+        <p>{{ category_count }}</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>Orders</h3>
+        {%if order_count == 0 %}
+            <p>No orders available.</p>
+        {% else %}
+        <p>Manage Orders</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>Users</h3>
+        {%if user_count == 0 %}
+            <p>No users available.</p>
+        {% else %}
+        <p>{{ user_count }}</p>
+        {% endif %}
+    </div>
+
+</div>
+<div class="row mt-5">
+
+<div class="col-md-6 mb-4">
+<div class="card">
+<h5>Orders by Status</h5>
+<img src="data:image/png;base64,{{ chart1 }}" class="img-fluid">
+</div>
+</div>
+
+<div class="col-md-6 mb-4">
+<div class="card">
+<h5>Products by Category</h5>
+<img src="data:image/png;base64,{{ chart2 }}" class="img-fluid">
+</div>
+</div>
+
+<div class="col-md-12 mb-4">
+<div class="card">
+<h5>Monthly Revenue</h5>
+<img src="data:image/png;base64,{{ chart3 }}" class="img-fluid">
+</div>
+</div>
+
+</div>
+{% endblock %}

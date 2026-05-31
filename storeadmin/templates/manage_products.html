@@ -1,0 +1,189 @@
+{% extends "base_admin.html" %}
+{% block title %}Manage Products{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        {% if editing %}
+            Edit Product
+        {% else %}
+            Product Management
+        {% endif %}
+    </h2>
+
+    <!-- ADD / EDIT PRODUCT -->
+    <div class="card shadow-sm mb-5">
+        <div class="card-header bg-dark text-white">
+            {% if editing %}Update Product{% else %}Add Product{% endif %}
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Name</label>
+                        {{ form.name }}
+                    </div>
+
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Price</label>
+                        {{ form.price }}
+                    </div>
+
+                    <div class="col-md-2 mb-3">
+                        <label class="form-label">Stock</label>
+                        {{ form.stock }}
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Category</label>
+                        {{ form.category }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Description</label>
+                        {{ form.description }}
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Image</label>
+                        {{ form.image }}
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end mb-3">
+                        <button class="btn btn-dark w-100">
+                            {% if editing %}
+                                Update
+                            {% else %}
+                                Add
+                            {% endif %}
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+    <div class="card-body">
+
+        <form method="GET" class="row mb-3">
+
+<div class="col-md-4">
+
+<select name="category" class="form-select" onchange="this.form.submit()">
+
+<option value="">Filter by Category</option>
+
+{% for cat in categories %}
+
+<option value="{{ cat.id }}"
+{% if request.GET.category == cat.id|stringformat:"s" %}
+selected
+{% endif %}>
+{{ cat.category_name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="col-md-2">
+<a href="{% url 'manage_products' %}" class="btn btn-secondary">
+Reset
+</a>
+</div>
+
+</form>
+    <!-- PRODUCT TABLE -->
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <strong>All Products</strong>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ product.id }}</td>
+
+                        <td>
+                            <img src="{{ product.image.url }}"
+                                 width="70"
+                                 class="img-thumbnail">
+                        </td>
+
+                        <td><strong>{{ product.name }}</strong></td>
+
+                        <td>{{ product.category.category_name }}</td>
+
+                        <td>₹ {{ product.price }}</td>
+
+                        <td>
+                            {% if product.stock < 5 %}
+                                <span class="badge bg-danger">
+                                    {{ product.stock }}
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ product.stock }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'edit_product' product.id %}"
+                               class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'delete_product' product.id %}"
+                               class="btn btn-sm btn-danger">
+                                Delete
+                            </a>
+
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            No products added yet
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
